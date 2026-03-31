@@ -1,0 +1,80 @@
+
+User input
+   ↓
+Array me store
+   ↓
+localStorage me save
+   ↓
+Page reload
+   ↓
+localStorage se data load
+   ↓
+Screen pe show
+
+/// ye main or complete program hai 
+
+
+// DOM
+const studentForm = document.querySelector("#studentForm");
+const studentsContainer = document.querySelector(".students");
+
+const nameInput = studentForm["name"];
+const ageInput = studentForm["age"];
+const rollInput = studentForm["roll"];
+
+const btn = document.querySelector("button");
+
+// 🔹 Step 1: localStorage se data load
+let students = JSON.parse(localStorage.getItem("studentData")) || [];
+
+// 🔹 Step 2: UI function
+function showData(student){
+    const div = document.createElement("div");
+
+    const name = document.createElement("h2");
+    const age = document.createElement("p");
+    const roll = document.createElement("p");
+
+    name.innerText = "Student name: " + student.name;
+    age.innerText = "Student age: " + student.age;
+    roll.innerText = "Student roll: " + student.roll;
+
+    div.append(name, age, roll);
+    studentsContainer.appendChild(div);
+}
+
+// 🔹 Step 3: page load pe data show
+students.forEach(showData);
+
+// 🔹 Step 4: form submit
+btn.addEventListener("click", function(e){
+
+    const name = nameInput.value;
+    const age = ageInput.value;
+    const roll = rollInput.value;
+
+       if(name === "" || age === "" || roll === ""){
+        alert("All fields are required!");
+        return;
+    }
+    e.eventDefault();
+
+    const newStudent = { name, age, roll };
+
+    // array me add
+    students.push(newStudent);
+
+    // localStorage me save
+    localStorage.setItem("studentData", JSON.stringify(students));
+
+    // UI me show
+    showData(newStudent);
+
+    // inputs clear
+    nameInput.value = "";
+    ageInput.value = "";
+    rollInput.value = "";
+});
+
+
+
